@@ -29,4 +29,11 @@ $Inventory = [PSCustomObject]@{
     BiosManufacturer  = $Bios.Manufacturer
 }
 
+# Export inventory to JSON
+$Inventory | ConvertTo-Json | Out-File -FilePath "$env:TEMP\DeviceInventory.json"
+
+# Export inventory to CSV
+$Inventory | Export-Csv -Path "$env:TEMP\DeviceInventory.csv" -NoTypeInformation
+
+# Return inventory object
 Write-Output $Inventory
